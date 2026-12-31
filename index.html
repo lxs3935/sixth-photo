@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#070d26">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>第六张照片 · 2027 跨年烟火</title>
+<link rel="preload" href="./bay.webp" as="image">
+<link rel="preload" href="./hand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./letter.woff" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="./moon.svg">
+</head>
+<body>
+<main id="world">
+  <div id="sky"></div><div id="night"></div>
+  <canvas id="coast"></canvas><canvas id="city"></canvas><canvas id="pyro"></canvas>
+  <canvas id="light" aria-hidden="true"></canvas>
+  <section id="entrance">
+    <div class="mast"><span class="dates">2026 <i>✧</i> 2027</span>
+    <h1>第六张照片</h1><div id="dedication">一封跨年的邀请函</div></div>
+    <button id="paper" aria-label="打开邀请函"><img src="./invitation.webp" alt="缀着蝴蝶印章的邀请函" draggable="false"></button>
+    <div class="start"><button id="start" class="ivory">轻触启封</button><span id="before"></span></div>
+  </section>
+  <canvas id="cast" aria-hidden="true"></canvas>
+  <section id="ending" hidden>
+    <h2>第六张照片</h2>
+    <div id="gallery"></div>
+    <p id="ask"></p>
+    <button class="ivory" id="camera">一起拍张照吧</button>
+    <div class="choices"><button id="album">从相册选择</button><button id="again">再看一次</button></div>
+  </section>
+  <header id="toolbar">
+    <button id="menu" class="tool" aria-label="播放选项与手势说明"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h13M3 18h18"/></svg></button>
+    <div id="mode" aria-live="polite"></div>
+    <button id="music" class="tool" aria-label="背景音乐"><svg viewBox="0 0 24 24"><path d="M9 17.5V5.8l11-2.5V15M9 9l11-2.5"/><ellipse cx="6" cy="18" rx="3" ry="2.4"/><ellipse cx="17" cy="15" rx="3" ry="2.4"/><path class="slash" d="M3 3l18 18"/></svg></button>
+  </header>
+  <div id="footer">
+    <button id="hand" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 21c-2-1-3-4-5.5-7.5-1.3-2 1-3.4 2.5-2l2.2 2.4V5.3a1.6 1.6 0 013.2 0v5.2-7.1a1.6 1.6 0 013.2 0v7.1-6a1.6 1.6 0 013.2 0v6.7-4.3a1.6 1.6 0 013.2 0v8.3c0 2.3-.8 4.5-2.5 5.8z"/></svg><span>开启手势</span></button>
+    <button id="skip" hidden>下一幕 <b>›</b></button>
+  </div>
+  <div id="progress" hidden><div></div></div>
+  <output id="message" aria-live="polite" hidden></output>
+  <button id="resume" class="ivory" hidden>继续播放</button>
+  <section id="panel" hidden role="dialog" aria-label="播放选项与手势" aria-modal="true">
+   <div class="sheet">
+    <button id="close" class="tool" aria-label="关闭">×</button>
+    <h2>第六张照片</h2>
+    <div id="chapters"></div>
+    <button id="freeze" class="wide">暂停播放</button>
+    <button id="midnight" class="wide">等到北京时间零点</button>
+    <h3>手势烟火</h3>
+    <dl><dt>张开手掌</dt><dd>散开祝福，点亮烟花</dd>
+    <dt>双手张开</dt><dd>满天金雨</dd>
+    <dt>握拳上提</dt><dd>蓄力升空</dd>
+    <dt>食指移动</dt><dd>指尖焰火</dd>
+    <dt>双指比 V</dt><dd>引导蓝蝶</dd>
+    <dt>单手比心或 L</dt><dd>粉色心形烟火</dd></dl>
+    <button class="wide" id="toggle">开启手势</button>
+    <p>也可以轻点放烟花，长按蓄力，按住拖动引蝶。相机画面仅在本机处理。</p>
+    <small id="cache"></small>
+   </div>
+  </section>
+  <div class="hiddenFeed"><video id="feed" muted playsinline autoplay></video></div>
+  <audio id="sound" preload="auto" playsinline src="./tide.mp3"></audio>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body></html>

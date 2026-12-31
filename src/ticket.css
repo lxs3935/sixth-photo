@@ -1,0 +1,108 @@
+#sixth-ticket [hidden], #sixth-ticket[hidden] { display:none!important }
+#sixth-ticket {
+  --ivory:#fff4e0;
+  --gold:#ffdc9e;
+  --space:clamp(12px,3vh,28px);
+  position:fixed; inset:0; z-index:1000;
+  display:flex; overflow:auto; overscroll-behavior:contain; isolation:isolate;
+  padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  background:
+    radial-gradient(ellipse 80% 90% at 20% 80%,#51397985,transparent 70%),
+    radial-gradient(ellipse 90% 120% at 86% 45%,#2e427676,transparent 70%),
+    #060b21;
+  color:var(--ivory); text-align:center; font:15px/1.5 system-ui,sans-serif;
+  touch-action:pan-y; pointer-events:auto; -webkit-user-select:none; user-select:none;
+  box-sizing:border-box;
+}
+#sixth-ticket * { box-sizing:border-box }
+#sixth-ticket button {
+  cursor:pointer; color:inherit; font:inherit; letter-spacing:.06em;
+  padding:0 12px; min-height:46px; min-width:44px; background:none;
+  border:0; border-radius:28px; position:relative; margin:0; box-shadow:none;
+  touch-action:manipulation; transform:none;
+}
+#sixth-ticket :focus-visible { outline:2px solid #ffc1cf; outline-offset:3px }
+#sixth-ticket button:active { opacity:.75 }
+#sixth-ticket [data-action=close] {
+  position:absolute; top:max(10px,env(safe-area-inset-top)); right:max(10px,env(safe-area-inset-right));
+  z-index:1; font-size:26px; font-weight:200; color:var(--gold);
+}
+#sixth-ticket .tk-frame {
+  margin:auto; width:min(100%,540px); display:flex; flex-direction:column;
+  gap:var(--space); align-items:center; justify-content:center;
+}
+#sixth-ticket header { width:100%; position:static; text-align:center; display:block }
+#sixth-ticket h2 {
+  font:normal clamp(22px,3.3vh,32px)/1.5 "Songti SC","STSong",serif; color:var(--ivory);
+  letter-spacing:.12em; margin:0; text-indent:.12em;
+}
+#sixth-ticket p { font:normal 13px/1.5 system-ui,sans-serif; margin:6px auto 0; color:#d7d8ef; letter-spacing:.04em }
+#sixth-ticket .tk-scene {
+  position:relative; width:min(100%,56vh); width:min(100%,56dvh);
+  aspect-ratio:1; flex:none; display:grid; place-items:center;
+  background:#060c22; box-shadow:0 24px 85px #03081566,0 0 0 1px #ffdc9e60;
+}
+#sixth-ticket .tk-scene :is(video,canvas,img) {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  max-height:none; max-width:none; opacity:1; transform:none; display:block;
+  pointer-events:auto; visibility:visible; z-index:0; clip-path:none;
+}
+#sixth-ticket .tk-scene video.tk-mirror { transform:scaleX(-1) }
+#sixth-ticket .tk-scene canvas {touch-action:none; cursor:move}
+#sixth-ticket output {
+  color:white; font:100px Georgia,serif; z-index:1; text-shadow:0 4px 20px #08112d;
+}
+#sixth-ticket .tk-wait {padding:25px; color:#e6ddfd}
+#sixth-ticket .tk-wait span {display:block; color:var(--gold); font-size:48px; font-family:serif; margin-bottom:.3em}
+#sixth-ticket .tk-tools { width:100%; max-width:400px }
+#sixth-ticket .tk-tools .tk-foot { font-size:12px; margin-top:14px; color:#d7d0eb }
+#sixth-ticket .tk-row { display:flex; align-items:center; justify-content:space-evenly; gap:6px }
+#sixth-ticket .tk-adjust { margin-bottom:10px; font-size:13px; color:var(--gold) }
+#sixth-ticket input[type=range] {cursor:pointer; accent-color:var(--gold); min-width:0; flex:1; height:36px; touch-action:none}
+#sixth-ticket [data-action=shutter] {
+  width:70px; height:70px; background:var(--ivory);
+  border:2px solid var(--ivory); box-shadow:inset 0 0 0 4px #14172d;
+  border-radius:50%;
+}
+#sixth-ticket button.tk-cta {
+  font-weight:500; font-size:15px; padding-inline:clamp(12px,4vw,25px);
+  color:#171b3a; background:linear-gradient(115deg,var(--ivory),#ffdc9e);
+}
+#sixth-ticket[data-state=result] .tk-scene {
+  aspect-ratio:2 / 3; width:min(100%,43vh,450px); width:min(100%,43dvh,450px);
+  box-shadow:0 24px 80px #050620bf;
+}
+#sixth-ticket[data-state=result] img {
+  -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; touch-action:auto;
+}
+@media (max-height:680px) {
+  #sixth-ticket {--space:10px}
+  #sixth-ticket .tk-adjust {margin-bottom:0}
+  #sixth-ticket .tk-tools .tk-foot {margin-top:6px}
+  #sixth-ticket[data-state=result] .tk-scene {width:min(100%,41dvh)}
+}
+@media (orientation:landscape) and (max-height:600px) {
+  #sixth-ticket .tk-frame {
+    max-width:820px; width:100%; display:grid; grid-template-columns:min(42vw,78dvh) 1fr;
+    grid-template-rows:1fr 1.5fr; justify-items:center;
+  }
+  #sixth-ticket header { align-self:end }
+  #sixth-ticket .tk-tools {align-self:start}
+  #sixth-ticket .tk-scene {grid-column:1;grid-row:1/3; width:100%}
+  #sixth-ticket[data-state=result] .tk-scene {width:min(100%,54dvh)}
+}
+#sixth-ticket [data-show=counting] { min-height:70px }
+#sixth-ticket [data-action=cancel] { border:1px solid #ffdc9e70; padding-inline:20px }
+@media (prefers-reduced-motion:no-preference) {
+  #sixth-ticket output { animation:tk-count 1s ease-out 3 }
+  #sixth-ticket[data-state=result] .tk-scene { animation:tk-arrive .6s ease-out both }
+}
+@keyframes tk-count {
+  0% { transform:scale(1.22) }
+  25%,80% { opacity:1; transform:scale(1) }
+  100% { opacity:0; transform:scale(.86) }
+}
+@keyframes tk-arrive {
+  from { opacity:.1; transform:translateY(14px) rotate(-2deg) }
+  to { opacity:1; transform:none }
+}
